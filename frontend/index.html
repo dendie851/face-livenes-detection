@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Liveness Check</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1E88E5">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div style="margin: 10px; text-align: center;">
+                <h1> Face Liveness Detection </h1>
+            </div>
+        </header>
+        
+        <main>
+            <section id="verification-area">
+                <div class="camera-frame">
+                    <video id="video-feed" autoplay playsinline></video> 
+                    <div class="oval-mask"></div>
+                    <p id="instruction-text" class="instruction-text">Tap 'Start' dan posisikan wajah di dalam bingkai oval.</p>
+                </div>
+
+                <div id="controls">
+                    <button id="start-camera" class="control-button">Aktifkan Kamera</button>
+                    <button id="start-recording" class="control-button hidden" disabled>Start Recording (10s)</button>
+                </div>
+            </section>
+
+            <div id="loading-indicator" class="hidden">
+                <div class="spinner"></div>
+                <p>Menganalisis rekaman...</p>
+            </div>
+
+            <section id="results-section" class="hidden">
+                <h2>Hasil Verifikasi</h2>
+                <p id="liveness-status" class="status-box"></p>
+                <details>
+                    <summary>Detail API Response</summary>
+                    <pre id="json-output"></pre>
+                </details>
+                <button id="reset-button" class="control-button">Ulangi Verifikasi</button>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(reg => console.log('Service Worker terdaftar!'))
+                .catch(err => console.log('Pendaftaran Service Worker gagal:', err));
+        }
+    </script>
+</body>
+</html>

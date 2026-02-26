@@ -1,0 +1,234 @@
+/*
+====================================
+  1. BASE & LAYOUT
+====================================
+*/
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5; /* Latar belakang abu-abu muda */
+    color: #333;
+    margin: 0;
+    padding: 0;
+    /* Membuat konten terpusat di tengah layar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #1E88E5; /* Biru terang khas aplikasi */
+    color: white;
+    padding: 20px 0;
+    margin-bottom: 20px;
+    border-radius: 8px 8px 0 0;
+    /* Memberikan ruang yang cukup untuk teks header */
+    line-height: 1.2; 
+}
+
+.container {
+    width: 90%;
+    max-width: 400px; /* Lebar khas smartphone/aplikasi */
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); 
+    overflow: hidden;
+}
+
+main {
+    padding: 20px;
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/*
+====================================
+  2. CAMERA & MASKING (FAS UI)
+====================================
+*/
+.camera-frame {
+    position: relative;
+    width: 100%;
+    /* 3:4 Aspect Ratio, cocok untuk orientasi potret/vertikal */
+    padding-top: 133.33%; 
+    background-color: #1a1a1a; /* Warna latar belakang gelap khas kamera */
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 20px; /* Jarak antara frame kamera dan tombol/hasil */
+}
+
+#video-feed {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    transform: scaleX(-1); 
+}
+
+.oval-mask {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 70%;
+    height: 90%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.7); 
+    border: 3px solid #1E88E5; 
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* KUNCI PERBAIKAN: Jarakkan instruksi dari atas frame */
+.instruction-text {
+    position: absolute;
+    top: 10%; /* DINAINKAN DARI 5% KE 10% */
+    width: 100%;
+    color: white;
+    font-weight: 500;
+    z-index: 10;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+    padding: 0 15px;
+    box-sizing: border-box;
+    /* Pastikan teks berada di tengah horizontal */
+    text-align: center; 
+}
+
+/* Visual Feedback Saat Merekam */
+#video-feed.recording {
+    border: 3px solid #f44336; 
+    box-sizing: border-box;
+}
+
+/*
+====================================
+  3. BUTTONS & CONTROLS
+====================================
+*/
+#controls {
+    margin-bottom: 15px; /* Jarak yang lebih baik di bawah kontrol */
+}
+
+.control-button {
+    width: 100%;
+    padding: 15px;
+    background-color: #1E88E5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    margin-top: 10px; 
+}
+
+.control-button:hover:not(:disabled) {
+    background-color: #0d47a1;
+}
+
+.control-button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/*
+====================================
+  4. RESULTS & STATUS
+====================================
+*/
+#results-section {
+    margin-top: 30px;
+    text-align: left;
+}
+
+/* KUNCI PERBAIKAN: Menambahkan margin bawah yang lebih baik untuk judul */
+#results-section h2 {
+    margin-bottom: 15px;
+}
+
+.status-box {
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-bottom: 15px;
+    line-height: 1.4; /* Meningkatkan jarak antar baris */
+}
+
+/* Status: LIVE (Sukses) */
+.status-live {
+    background-color: #E8F5E9; 
+    color: #4CAF50; 
+    border: 1px solid #4CAF50;
+}
+
+/* Status: SPOOF (Gagal Verifikasi) */
+.status-spoof {
+    background-color: #FFEBEE; 
+    color: #f44336; 
+    border: 1px solid #f44336;
+}
+
+/* Detail API Response */
+details {
+    margin-top: 20px; /* Jarak dari status box */
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: #1E88E5;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+    /* Memberikan ruang yang cukup di sekitar teks */
+    margin: 0; 
+}
+
+#json-output {
+    background-color: #fcfcfc;
+    padding: 10px;
+    border-radius: 0 0 4px 4px;
+    font-size: 0.8em;
+    margin: 0;
+    overflow-x: auto;
+}
+
+/*
+====================================
+  5. LOADING INDICATOR
+====================================
+*/
+#loading-indicator {
+    padding: 20px 0;
+}
+
+#loading-indicator p {
+    margin-top: 10px;
+    font-weight: 500;
+    color: #1E88E5;
+}
+
+.spinner {
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border-left-color: #1E88E5;
+    animation: spin 1s ease infinite;
+    margin: 10px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

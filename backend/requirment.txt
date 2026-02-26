@@ -1,0 +1,8 @@
+Flask
+gunicorn 
+opencv-python 
+numpy  
+torch
+torchvision
+transformers
+flask-cors
